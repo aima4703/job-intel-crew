@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-dotenv
+groq
+crewai==1.14.4
+crewai-tools==1.14.4
+tavily-python
+litellm
+pydantic>=2.11.9,<2.13

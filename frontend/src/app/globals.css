@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/*
+  Design tokens for Job Intel Crew.
+
+  Two deliberate registers:
+  - "Working" state: graphite-blue instrument panel, monospace log —
+    the feel of watching a build/pipeline run.
+  - "Delivered" state: warm paper, serif body — the feel of reading a
+    finished, trustworthy report.
+  Amber is the single accent tying both together (verified/signal color),
+  used sparingly rather than as a wash.
+*/
+:root {
+  --ink: #12151c;
+  --ink-raised: #191d26;
+  --ink-line: rgba(255, 255, 255, 0.08);
+  --mist: #9099ad;
+
+  --paper: #faf8f3;
+  --paper-line: rgba(28, 25, 23, 0.1);
+  --text: #1c1917;
+  --text-soft: rgba(28, 25, 23, 0.6);
+
+  --amber: #c9a961;
+  --amber-soft: rgba(201, 169, 97, 0.14);
+
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+}
+
+body {
+  background: var(--ink);
+  color: var(--mist);
+  font-family: var(--font-display);
+}
+
+/*
+  Briefing tables — the default Tailwind Typography table style is too
+  bare for a document meant to read as a real, finished report. This
+  gives tables real structure: a distinct header row, hairline dividers,
+  and generous cell padding, in the same paper/ink palette as the rest
+  of the delivered briefing.
+*/
+.briefing-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.briefing-table thead {
+  border-bottom: 1.5px solid var(--text);
+}
+
+.briefing-table th {
+  text-align: left;
+  padding: 0.6rem 1rem 0.6rem 0;
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.briefing-table td {
+  padding: 0.75rem 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--paper-line);
+  vertical-align: top;
+}
+
+.briefing-table tr:last-child td {
+  border-bottom: none;
+}
+
+.briefing-table tbody tr:hover {
+  background: var(--amber-soft);
+}
+
